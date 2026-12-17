@@ -1,177 +1,330 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Prepare for senior .NET developer interviews with six focused PDF guides and personalised mock interviews.">
-  <title>.NET Interview Prep | Senior Developer Interview Preparation</title>
+  <title>.NET Interview Prep | @dotnetinterview</title>
+  <meta name="description" content="Prepare for your .NET developer interview with focused practice questions, mock interviews, and clear explanations.">
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #512bd4;
+      --accent-light: #7c5cff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b1026;
-      color: white;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
     }
+    a { color: inherit; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
     header {
-      padding: 22px 8%;
+      padding: 20px 0;
+      border-bottom: 1px solid #334155;
+    }
+    header .container {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 12px;
     }
-    header a, .links a {
-      color: #b6c9ff;
+    .logo { font-weight: 700; font-size: 1.1rem; }
+    nav a {
+      margin-left: 20px;
       text-decoration: none;
-      margin-left: 15px;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
+    nav a:hover { color: var(--text); }
+
     .hero {
+      padding: 96px 0 80px;
       text-align: center;
-      padding: 85px 20px;
-      max-width: 950px;
-      margin: auto;
     }
-    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.2; }
-    h2 { color: #75a0ff; }
-    .muted { color: #b7c2dc; }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
     .btn {
       display: inline-block;
-      background: #2f6bff;
-      color: white;
-      padding: 13px 22px;
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 28px;
       border-radius: 8px;
       text-decoration: none;
-      margin: 8px;
-      font-weight: bold;
+      font-weight: 600;
+      transition: background 0.2s;
     }
-    .section {
-      max-width: 1050px;
-      margin: auto;
-      padding: 45px 20px;
+    .btn:hover { background: var(--accent-light); }
+
+    section { padding: 64px 0; }
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 28px;
+      text-align: center;
     }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
     .card {
-      background: #192344;
-      border: 1px solid #29385e;
-      padding: 25px;
+      background: var(--panel);
       border-radius: 12px;
+      padding: 28px;
     }
-    .price { font-size: 34px; font-weight: bold; }
-    footer {
+    .card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .cta {
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 56px 32px;
       text-align: center;
-      padding: 30px;
-      color: #aab6d0;
-      border-top: 1px solid #29385e;
+    }
+    .cta h2 { margin-bottom: 14px; }
+    .cta p { color: var(--muted); margin-bottom: 28px; }
+
+    footer {
+      border-top: 1px solid #334155;
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-alt {
+      background: transparent;
+      border: 2px solid var(--accent-light);
+    }
+    .btn-alt:hover { background: var(--accent); }
+    .price { display: block; font-size: 0.85rem; font-weight: 400; opacity: 0.85; }
+    .hero .experience { color: var(--text); font-size: 1rem; margin-bottom: 36px; }
+
+    .list { list-style: none; }
+    .list li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 8px 0 8px 26px;
+      position: relative;
+    }
+    .list li::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      color: var(--accent-light);
+      font-weight: 700;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .pdf-list {
+      counter-reset: pdf;
+      list-style: none;
+    }
+    .pdf-list li {
+      counter-increment: pdf;
+      padding: 14px 0;
+      border-bottom: 1px solid #334155;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .pdf-list li:last-child { border-bottom: none; }
+    .pdf-list li strong { color: var(--text); display: block; margin-bottom: 4px; }
+    .pdf-list li strong::before {
+      content: counter(pdf) ". ";
+      color: var(--accent-light);
+    }
+
+    .faq details {
+      background: var(--panel);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+    }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .faq details p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .hero { padding: 64px 0 56px; }
+      section { padding: 48px 0; }
+      nav a { margin-left: 14px; }
+      .split { grid-template-columns: 1fr; }
+      .cta { padding: 40px 20px; }
+      .btn-row .btn { width: 100%; max-width: 360px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 18px; }
+      nav { width: 100%; }
+      nav a { margin-left: 0; margin-right: 16px; }
+      .hero h1 { font-size: 1.9rem; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <strong>.NET Interview Prep</strong>
-  <nav class="links">
-    <a href="#bundle">PDF Bundle</a>
-    <a href="#mock">Mock Interview</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <p>FOR MID-TO-SENIOR .NET DEVELOPERS</p>
-  <h1>Prepare for Your Next Senior .NET Developer Interview</h1>
-  <p class="muted">
-    Built on 11 years of hands-on software development experience.
-    Focused preparation for C#, ASP.NET Core, Entity Framework
-    and system design.
-  </p>
-  <a class="btn" href="https://topmate.io/mahesh_s16">
-    Get Interview PDF Bundle – ₹369
-  </a>
-  <a class="btn" href="https://topmate.io/mahesh_s16">
-    Book Mock Interview – ₹499
-  </a>
-</section>
-
-<section class="section">
-  <h2>What You Get</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Core C# Questions</h3>
-      <p>Async/await, LINQ, memory management and generics.</p>
+  <header>
+    <div class="container">
+      <div class="logo">.NET Interview Prep</div>
+      <nav>
+        <a href="#bundle">PDF Bundle</a>
+        <a href="#mock">Mock Interview</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-    <div class="card">
-      <h3>ASP.NET Core & EF</h3>
-      <p>Middleware, dependency injection, routing and performance.</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Prepare for Your Next Senior .NET Developer Interview</h1>
+        <p class="experience">Built on 11 years of hands-on software development experience.</p>
+        <p>Focused preparation covering C#, ASP.NET Core, Entity Framework, and system design, so you walk into every interview confident.</p>
+        <div class="btn-row">
+          <a class="btn" href="https://topmate.io/mahesh_s16">Get Interview PDF Bundle – ₹369</a>
+          <a class="btn btn-alt" href="https://topmate.io/mahesh_s16">Book Personalised .NET Mock Interview – ₹499</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>What you get</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Core C# Questions</h3>
+            <p>Practice questions on language features, async/await, LINQ, memory management, and generics.</p>
+          </div>
+          <div class="card">
+            <h3>ASP.NET Core &amp; EF</h3>
+            <p>Cover middleware, dependency injection, routing, Entity Framework queries, and performance pitfalls.</p>
+          </div>
+          <div class="card">
+            <h3>Mock Interviews</h3>
+            <p>Realistic one-on-one practice sessions with feedback on your answers and communication.</p>
+          </div>
+          <div class="card">
+            <h3>System Design</h3>
+            <p>Learn to structure architecture answers for scalable .NET services and cloud-hosted applications.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bundle">
+      <div class="container">
+        <h2>Interview PDF Bundle</h2>
+        <div class="split">
+          <div class="card">
+            <h3>Why this bundle</h3>
+            <ul class="list">
+              <li>Six focused PDFs covering the topics senior .NET interviews actually test</li>
+              <li>Clear explanations of the reasoning behind each answer, not just the answer</li>
+              <li>Built from 11 years of real software development experience</li>
+              <li>Study at your own pace and revisit sections before interviews</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What's included</h3>
+            <ol class="pdf-list">
+              <li><strong>Core C#</strong>Language features, async/await, LINQ, memory management, generics</li>
+              <li><strong>ASP.NET Core</strong>Middleware, routing, dependency injection, configuration</li>
+              <li><strong>Entity Framework</strong>Querying, change tracking, performance pitfalls</li>
+              <li><strong>Architecture &amp; Design</strong>Clean architecture, SOLID principles, design patterns</li>
+              <li><strong>System Design</strong>Structuring scalable .NET services and cloud-hosted apps</li>
+              <li><strong>Senior-Level Questions</strong>Leadership, code review, and trade-off discussions</li>
+            </ol>
+            <p style="margin-top:20px"><a class="btn" href="https://topmate.io/mahesh_s16">Get Interview PDF Bundle – ₹369</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mock">
+      <div class="container">
+        <h2>Personalised .NET Mock Interview</h2>
+        <div class="card">
+          <p style="color:var(--text);margin-bottom:16px">A one-on-one mock interview tailored to the role you are applying for.</p>
+          <ul class="list">
+            <li>A live session simulating a senior .NET interview</li>
+            <li>Questions shaped around your target role and experience level</li>
+            <li>Direct feedback on your answers, structure, and communication</li>
+            <li>Practical suggestions to improve before your real interview</li>
+          </ul>
+          <p style="margin-top:24px"><a class="btn" href="https://topmate.io/mahesh_s16">Book Personalised .NET Mock Interview – ₹499</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+          <summary>Who is this for?</summary>
+          <p>Developers preparing for mid-to-senior .NET developer interviews who want focused, practical preparation.</p>
+        </details>
+        <details>
+          <summary>What is the difference between the PDF bundle and the mock interview?</summary>
+          <p>The PDF bundle is self-paced study material. The mock interview is a live, personalised session where you practise answering questions and receive feedback.</p>
+        </details>
+        <details>
+          <summary>Do I need the PDF bundle before booking a mock interview?</summary>
+          <p>No. Each can be purchased on its own, though many people find the bundle a useful preparation step beforehand.</p>
+        </details>
+        <details>
+          <summary>How do I receive the PDF bundle?</summary>
+          <p>Delivery details will be shown after purchase on the Topmate page. Update this answer with your actual delivery process.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <h2>Ready to prepare?</h2>
+          <p>Reach out to book a session or ask a question.</p>
+          <a class="btn" href="mailto:you@example.com">Get in Touch</a>
+          <p style="margin-top:16px;font-size:0.9rem">Find me on Instagram: @dotnetinterview</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 .NET Interview Prep. All rights reserved.
     </div>
-    <div class="card">
-      <h3>Mock Interviews</h3>
-      <p>One-on-one practice with personalised feedback.</p>
-    </div>
-    <div class="card">
-      <h3>System Design</h3>
-      <p>Architecture and scalable .NET applications.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="bundle">
-  <div class="card">
-    <h2>Interview PDF Bundle</h2>
-    <p class="price">₹369</p>
-    <p>Six focused PDFs covering:</p>
-    <ol>
-      <li>Core C#</li>
-      <li>ASP.NET Core</li>
-      <li>Entity Framework</li>
-      <li>Architecture & Design</li>
-      <li>System Design</li>
-      <li>Senior-Level Questions</li>
-    </ol>
-    <a class="btn" href="https://topmate.io/mahesh_s16">
-      Get PDF Bundle
-    </a>
-  </div>
-</section>
-
-<section class="section" id="mock">
-  <div class="card">
-    <h2>Personalised .NET Mock Interview</h2>
-    <p class="price">₹499</p>
-    <ul>
-      <li>Live interview simulation</li>
-      <li>Questions tailored to your experience</li>
-      <li>Feedback on answers and communication</li>
-      <li>Practical improvement suggestions</li>
-    </ul>
-    <a class="btn" href="https://topmate.io/mahesh_s16">
-      Book Mock Interview
-    </a>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <h2>Frequently Asked Questions</h2>
-  <div class="card">
-    <h3>Who is this for?</h3>
-    <p>Developers preparing for mid-to-senior .NET interviews.</p>
-    <h3>Do I need the PDFs before booking?</h3>
-    <p>No. Both services can be purchased independently.</p>
-    <h3>How do I receive the PDF bundle?</h3>
-    <p>Delivery details are provided through the Topmate purchase process.</p>
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 .NET Interview Prep. All rights reserved.</p>
-  <p>Instagram: @dotnetinterview</p>
-</footer>
+  </footer>
 
 </body>
 </html>
